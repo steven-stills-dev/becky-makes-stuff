@@ -11,6 +11,8 @@ and a homely, handmade feel. Steven supplies the photos and the look.
   names handwritten on cream tape. The background is Becky's favourite warm orange,
   #c34528 (matched to a book Steven sent), with white text. Bracketed text (class `gap`)
   marks missing content.
+- The whole site is in the first person, as Becky (Steven, 23 December 2026), alt text
+  included. `gallery.html` is titled "What I made recently".
 - The home and about text is sample copy written from Steven's facts on 23 December 2026,
   for him and Becky to refine.
 - Hosting matches stevenstills.com: GitHub Pages via `.github/workflows/deploy.yml` on
