@@ -8,14 +8,19 @@ and a homely, handmade feel. Steven supplies the photos and the look.
   Pages: `index.html` (home), `gallery.html`, `about.html`, `contact.html`, one
   `style.css`. The head and menu are repeated in each page, so change all four together.
 - The look is a theatre props table: painted top, boxes marked out in white tape, prop
-  names handwritten on yellow tape. Bracketed text (class `gap`) marks missing content.
+  names handwritten on cream tape. The background is Becky's favourite warm orange,
+  #c34528 (matched to a book Steven sent), with white text. Bracketed text (class `gap`)
+  marks missing content.
+- The home and about text is sample copy written from Steven's facts on 23 December 2026,
+  for him and Becky to refine.
 - Hosting matches stevenstills.com: GitHub Pages via `.github/workflows/deploy.yml` on
   push to `main` (Pages source set to GitHub Actions). The domain is beckymakesstuff.co.uk,
   bought on Cloudflare 23 December 2026, DNS there too. The custom domain is set in the
   repo's Pages settings, so no CNAME file is needed.
 - Photos: originals go in `photos/` (gitignored, never published). `uv run
   shrink_photos.py` makes web copies in `site/img/` and strips hidden data such as GPS
-  location. Never publish an original. Each photo needs alt text that says what it shows.
+  location. Never publish an original. Crop out bystanders, children above all, with `CROPS`
+  in that script. Each photo needs alt text that says what it shows.
 - Every word on the page comes from Steven or Becky. Never write copy for them.
 - Personal repo: account `steven-stills-dev` (global CLAUDE.md section 0). Confirm every
   commit message with Steven; no AI attribution.

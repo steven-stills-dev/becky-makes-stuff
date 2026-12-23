@@ -1,8 +1,8 @@
 /* The site is a props table: a painted top marked out in tape, each prop in its own box with a handwritten label. */
 :root {
-  --table: #cde3e1;
-  --ink: #1b2a38;
-  --tape: #ffd65c;
+  --table: #c34528;
+  --ink: #ffffff;
+  --tape: #fff4e3;
   --marking: #fffffff0;
   --hand: "Gochi Hand", "Segoe Print", "Bradley Hand", cursive;
   /* torn ends for a strip of tape */
@@ -39,7 +39,7 @@ nav a { padding: .55rem 1rem; font: 1.6rem/1 var(--hand); text-decoration: none;
 nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
 
 /* a strip of tape with writing on it; the tape is a layer behind so focus rings are not clipped */
-.tape, nav a[aria-current] { position: relative; z-index: 0; }
+.tape, nav a[aria-current] { position: relative; z-index: 0; color: var(--table); }
 .tape::before, nav a[aria-current]::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: var(--tape); clip-path: var(--torn); transform: rotate(-1.2deg);
@@ -58,14 +58,26 @@ nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
 .marked::before { bottom: -6px; left: -16px; right: -16px; height: 13px; transform: rotate(-.1deg); }
 .marked::after { right: -6px; top: -16px; bottom: -16px; width: 13px; transform: rotate(.15deg); }
 
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+/* one prop: the finished piece in a big box, photos of it being made in small ones */
+.prop { display: grid; grid-template-columns: 1fr 1fr; }
+.prop .box { padding: 1.75rem 1.1rem 1.25rem; }
+.prop .finished { grid-column: 1 / -1; padding: 2.25rem 2rem 1.75rem; }
+.finished img { max-width: 28rem; margin: 0 auto; }
+.prop .small { position: absolute; bottom: .9rem; left: 50%; translate: -50%; width: max-content; font-size: 1.25rem; padding: .4rem .8rem; }
+@media (min-width: 40rem) { .prop { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 64rem) {
+  .prop { grid-template-columns: 2.2fr 1fr 1fr 1fr; }
+  .prop .finished { grid-column: 1; grid-row: 1 / 3; }
+}
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.crop img { aspect-ratio: 4 / 5; object-fit: cover; }
 
 .box img { display: block; width: 100%; height: auto; }
 .label { align-self: center; margin: -.7rem 0 0; padding: .5rem 1.3rem; font: 1.6rem/1.1 var(--hand); text-align: center; }
 .box:nth-child(even) .label::before { transform: rotate(1.4deg); }
 
 .beside { display: grid; gap: 3rem clamp(2rem, 6vw, 5rem); align-items: center; }
-@media (min-width: 52rem) { .beside { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 52rem) { .beside { grid-template-columns: 1fr 1fr; } .beside:has(.pair) { grid-template-columns: 1fr 1.5fr; } }
 .beside .marked { margin-bottom: 0; }
 .home main { padding-top: 1.5rem; }
 
@@ -79,8 +91,8 @@ nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
 @media (max-width: 36rem) {
   nav { margin: 0 -1rem; }
   .contact div { flex-direction: column; align-items: flex-start; }
+  .prop .small { font-size: 1.05rem; }
 }
 
-/* gaps waiting for Becky's photos and words */
-.gap { opacity: .75; }
-div.gap { display: grid; place-items: center; aspect-ratio: 1; }
+/* contact details still to come */
+.gap { font-style: italic; }
