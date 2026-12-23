@@ -19,6 +19,9 @@ and a homely, handmade feel. Steven supplies the photos and the look.
   push to `main` (Pages source set to GitHub Actions). The domain is beckymakesstuff.co.uk,
   bought on Cloudflare 23 December 2026, DNS there too. The custom domain is set in the
   repo's Pages settings, so no CNAME file is needed.
+- HTTPS comes from Cloudflare, not GitHub (23 December 2026): the four A records and the
+  `www` CNAME are Proxied, SSL/TLS mode is Full and Always Use HTTPS is on. Setting the
+  records back to DNS only brings the browser security warning back.
 - Photos: originals go in `photos/` (gitignored, never published). `uv run
   shrink_photos.py` makes web copies in `site/img/` and strips hidden data such as GPS
   location. Never publish an original. Crop out bystanders, children above all, with `CROPS`
