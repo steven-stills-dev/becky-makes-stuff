@@ -22,7 +22,8 @@ and a homely, handmade feel. Steven supplies the photos and the look.
 - Photos: originals go in `photos/` (gitignored, never published). `uv run
   shrink_photos.py` makes web copies in `site/img/` and strips hidden data such as GPS
   location. Never publish an original. Crop out bystanders, children above all, with `CROPS`
-  in that script, and hide views from the windows at home with `BLURS`. Steven's file names
+  in that script. Never blur or retouch a photo: Steven had the blur taken off the pickaxe
+  windows on 23 December 2026. Ask him before any crop. Steven's file names
   set the order: `prop-<n>` is one gallery section, `wip` means work in progress. Each photo needs alt text that says what it shows.
 - Every word on the page comes from Steven or Becky. Never write copy for them.
 - Personal repo: account `steven-stills-dev` (global CLAUDE.md section 0). Confirm every
