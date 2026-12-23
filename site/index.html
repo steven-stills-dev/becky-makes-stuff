@@ -4,56 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Becky Makes Stuff</title>
-  <style>
-    :root {
-      --paper: #fffdf8;
-      --ink: #2b2622;
-      --muted: #6b625a;
-      --line: #d8cfc3;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 1.2rem/1.6 Georgia, "Times New Roman", serif;
-    }
-    main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
-    h1 { font-size: clamp(2.75rem, 9vw, 5rem); line-height: 1; margin: 0 0 1rem; }
-    h2 { font-size: 2rem; margin: 4rem 0 1.25rem; }
-    .todo { border: 2px dashed var(--line); color: var(--muted); padding: 1rem 1.25rem; }
-
-    /* photos sit like prints on a table: white border, slight tilt */
-    .photos {
-      list-style: none; margin: 0; padding: 0;
-      display: grid; gap: 2rem;
-      grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-    }
-    .photos li { background: #fff; padding: .75rem .75rem 1rem; box-shadow: 0 2px 6px rgb(0 0 0 / .12); transform: rotate(-1deg); }
-    .photos li:nth-child(even) { transform: rotate(1.2deg); }
-    .photos img, .photos .todo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-    .photos .todo { display: grid; place-items: center; }
-    .photos p { margin: .6rem 0 0; font-size: 1.05rem; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible&family=Gochi+Hand&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <main>
-    <h1>Becky Makes Stuff</h1>
-    <p class="todo">[A line about what Becky makes, in her words]</p>
-
-    <h2>Photos</h2>
-    <!-- each photo: <li><img src="img/name.jpg" alt="what the prop is" loading="lazy"><p>caption</p></li> -->
-    <ul class="photos">
-      <li><div class="todo">Photo</div></li>
-      <li><div class="todo">Photo</div></li>
-      <li><div class="todo">Photo</div></li>
-    </ul>
-
-    <h2>About</h2>
-    <p class="todo">[A few lines from Becky]</p>
-
-    <h2>Contact</h2>
-    <p class="todo">[Becky's email, phone or Instagram]</p>
+<body class="home">
+  <header>
+    <nav aria-label="Pages">
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <main class="beside">
+    <div>
+      <h1>Becky Makes Stuff</h1>
+      <p class="gap">[A line about what Becky makes]</p>
+      <a class="button tape" href="gallery.html">See the gallery</a>
+    </div>
+    <div class="marked">
+      <figure class="box">
+        <div class="gap">[Favourite photo]</div>
+        <figcaption class="label tape">[Prop name]</figcaption>
+      </figure>
+    </div>
   </main>
 </body>
 </html>

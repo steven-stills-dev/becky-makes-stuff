@@ -1,0 +1,86 @@
+/* The site is a props table: a painted top marked out in tape, each prop in its own box with a handwritten label. */
+:root {
+  --table: #cde3e1;
+  --ink: #1b2a38;
+  --tape: #ffd65c;
+  --marking: #fffffff0;
+  --hand: "Gochi Hand", "Segoe Print", "Bradley Hand", cursive;
+  /* torn ends for a strip of tape */
+  --torn: polygon(0 0, 100% 0, calc(100% - 4px) 18%, 100% 34%, calc(100% - 5px) 52%, 100% 70%, calc(100% - 3px) 86%, 100% 100%, 0 100%, 5px 84%, 0 66%, 4px 48%, 0 30%, 4px 14%);
+}
+
+* { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
+
+body {
+  margin: 0;
+  background: var(--table);
+  color: var(--ink);
+  font: 1.25rem/1.6 "Atkinson Hyperlegible", Verdana, sans-serif;
+}
+
+header, main { max-width: 76rem; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 3rem); }
+
+header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .5rem 2rem; padding-block: 1.5rem;
+}
+main { padding-bottom: 5rem; }
+
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+h1 { font: 400 clamp(3rem, 9vw, 5rem)/1 var(--hand); margin: 1.5rem 0 2.5rem; }
+p { max-width: 34rem; margin: 0 0 1.5rem; }
+
+.name { font: 1.9rem/1 var(--hand); text-decoration: none; }
+nav { display: flex; gap: .25rem; margin-left: auto; }
+nav a { padding: .55rem 1rem; font: 1.6rem/1 var(--hand); text-decoration: none; }
+nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+/* a strip of tape with writing on it; the tape is a layer behind so focus rings are not clipped */
+.tape, nav a[aria-current] { position: relative; z-index: 0; }
+.tape::before, nav a[aria-current]::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--tape); clip-path: var(--torn); transform: rotate(-1.2deg);
+}
+.button { display: inline-block; padding: .9rem 1.8rem; font: 1.9rem/1 var(--hand); text-decoration: none; }
+.button:hover::before { transform: rotate(1deg); }
+
+/* boxes marked out in tape */
+.box { position: relative; margin: 0; padding: 2.25rem 2rem 1.75rem; display: flex; flex-direction: column; justify-content: center; }
+.box::before, .box::after, .marked::before, .marked::after { content: ""; position: absolute; background: var(--marking); }
+.box::before { top: -6px; left: -16px; right: -16px; height: 13px; transform: rotate(.25deg); }
+.box::after { left: -6px; top: -16px; bottom: -16px; width: 13px; transform: rotate(-.3deg); }
+.box:nth-child(even)::before { transform: rotate(-.35deg); }
+.box:nth-child(3n)::after { transform: rotate(.35deg); }
+.marked { position: relative; list-style: none; margin: 0 0 4rem; padding: 0; }
+.marked::before { bottom: -6px; left: -16px; right: -16px; height: 13px; transform: rotate(-.1deg); }
+.marked::after { right: -6px; top: -16px; bottom: -16px; width: 13px; transform: rotate(.15deg); }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+
+.box img { display: block; width: 100%; height: auto; }
+.label { align-self: center; margin: -.7rem 0 0; padding: .5rem 1.3rem; font: 1.6rem/1.1 var(--hand); text-align: center; }
+.box:nth-child(even) .label::before { transform: rotate(1.4deg); }
+
+.beside { display: grid; gap: 3rem clamp(2rem, 6vw, 5rem); align-items: center; }
+@media (min-width: 52rem) { .beside { grid-template-columns: 1fr 1fr; } }
+.beside .marked { margin-bottom: 0; }
+.home main { padding-top: 1.5rem; }
+
+.home h1 { font-size: clamp(5rem, 15vw, 10rem); line-height: .82; margin: 0 0 2rem; }
+
+.contact { display: grid; gap: 1.75rem; margin: 0; }
+.contact div { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
+.contact dt { min-width: 10.5rem; padding: .7rem 1.4rem; font: 1.7rem/1 var(--hand); text-align: center; }
+.contact dd { margin: 0; font-size: clamp(1.3rem, 4vw, 1.75rem); overflow-wrap: anywhere; }
+
+@media (max-width: 36rem) {
+  nav { margin: 0 -1rem; }
+  .contact div { flex-direction: column; align-items: flex-start; }
+}
+
+/* gaps waiting for Becky's photos and words */
+.gap { opacity: .75; }
+div.gap { display: grid; place-items: center; aspect-ratio: 1; }
